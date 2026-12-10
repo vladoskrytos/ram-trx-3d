@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090807">
+<link rel="icon" href="data:,"><title>RAM 1500 TRX — Интерактивный обзор</title>
+<meta name="description" content="Рассмотрите RAM 1500 TRX в 3D. Пять оттенков кузова, обзор на 360° и характеристики пикапа с компрессорным HEMI V8.">
+<link rel="stylesheet" href="style.css">
+<script src="gsap.min.js" defer></script><script src="ScrollTrigger.min.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><button class="menu" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+<a class="brand" href="#overview" aria-label="RAM — обзор"><svg viewBox="0 0 155 32" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 1H39Q46 1 46 7V15Q46 19 40 20L49 31H33L25 21H14V31H0ZM14 9V14H31V9ZM47 31L62 1H85L101 31H85L83 26H65L63 31ZM68 19H80L74 7Z M103 1H123L129 15L135 1H155V31H141V14L133 31H125L117 14V31H103Z"/></svg></a>
+<button class="spec" aria-label="Характеристики" data-modal="specs">Характеристики <span aria-hidden="true">+</span></button>
+</header>
+<main>
+<div class="world">
+<div class="back"></div><div class="ground"></div>
+<div id="stage" role="region" tabindex="0" aria-label="RAM 1500 TRX. Вращайте мышью, пальцем или стрелками. Плюс и минус меняют масштаб."><div id="load" role="status">Загрузка 3D…</div></div>
+<div class="titles">
+<article class="active"><h1 aria-label="RAM 1500 TRX"><span>RAM 1500</span><svg viewBox="0 0 383 91" fill="currentColor" aria-hidden="true"><path d="M9 2H137L128 25H86L61 89H20L45 25H0Z"/><path fill-rule="evenodd" d="M143 2H243L255 14L244 43L222 55L244 89H196L177 58H163L151 89H109ZM176 24L170 39H205L211 24Z"/><path d="M256 2H301L314 23L341 2H383L329 44L358 89H312L298 66L269 89H251L242 76L283 44Z"/></svg></h1><p>6.2L Supercharged HEMI® V8</p></article>
+<article><span>Двигатель</span><h2>702 <small>л.с.</small></h2><p>Компрессорный HEMI V8 объёмом 6,2&nbsp;л развивает 881&nbsp;Н·м.</p></article>
+<article><span>Динамика</span><h2>4,5 <small>с</small></h2><p>Разгон до 60&nbsp;миль/ч с полным приводом и восьмиступенчатой АКПП.</p></article>
+<article><span>Буксировка</span><h2>3 674 <small>кг</small></h2><p>Максимальная масса прицепа для серийного RAM 1500 TRX.</p></article>
+</div>
+<nav aria-label="Разделы обзора"></nav>
+<div class="bottom">
+<div id="colors" role="group" aria-label="Цвет кузова"></div>
+<div class="hint"><svg viewBox="0 0 44 26"><path d="M12 7C-5 10 0 19 19 19h6c19 0 24-9 7-12M15 15l5 4-5 4"/></svg><span>Вращайте модель</span><i></i><b></b><span class="scrollText">Листайте вниз</span></div>
+<div class="tools">
+<button id="lights" class="circle" aria-label="Фары" aria-pressed="true" title="Включить или выключить фары"><svg viewBox="0 0 28 26"><path d="M12 5q13 0 13 8t-13 8Q9 13 12 5ZM2 8h5M1 13h5m-4 5h5"/></svg></button>
+<button id="expand" class="circle" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div></div>
+<div id="focusTools" hidden><button id="minus" aria-label="Отдалить">−</button><button id="reset">Сбросить ракурс</button><button id="plus" aria-label="Приблизить">+</button></div>
+</div>
+<div id="track"><section id="overview"></section><section id="engine"></section><section id="speed"></section><section id="tow"></section></div>
+</main>
+<aside hidden><div><a href="#overview">Обзор</a><a href="#engine">Двигатель</a><a href="#speed">Динамика</a><a href="#tow">Буксировка</a><button data-modal="specs">Характеристики</button><button data-modal="about">О проекте</button></div></aside>
+<dialog id="specs"><form method="dialog"><button class="circle" aria-label="Закрыть">×</button></form><div class="label">RAM 1500 TRX / 2024</div><h2>Характеристики</h2>
+<details open><summary>Двигатель</summary><dl><dt>Конфигурация</dt><dd>HEMI V8</dd><dt>Рабочий объём</dt><dd>6,2 л</dd><dt>Мощность</dt><dd>702 hp (SAE)</dd><dt>Крутящий момент</dt><dd>881 Н·м</dd></dl></details>
+<details><summary>Динамика</summary><dl><dt>0–60 миль/ч (96,6 км/ч)</dt><dd>4,5 с</dd><dt>Максимальная скорость</dt><dd>190 км/ч</dd><dt>Тормозной путь со 60 миль/ч</dt><dd>40,8 м</dd></dl></details>
+<details><summary>Трансмиссия и тяга</summary><dl><dt>Привод</dt><dd>Полный, 4×4</dd><dt>Коробка передач</dt><dd>8-ступ. АКПП</dd><dt>Модель АКПП</dt><dd>8HP95</dd><dt>Главная пара</dt><dd>3,55</dd><dt>Масса прицепа до</dt><dd>3 674 кг</dd></dl></details>
+<button class="source" data-modal="about">О проекте и источниках</button></dialog>
+<dialog id="about"><form method="dialog"><button class="circle" aria-label="Закрыть">×</button></form><h2>О проекте</h2><p>Независимая презентация RAM 1500 TRX. В 3D показана модифицированная версия пикапа. Детали кузова и цвета могут отличаться от заводских.</p><p>3D-модель <a href="https://sketchfab.com/3d-models/henneseydodge-ramtrx-a9dc0cfeab4b4a6598a6bcd99347cca6">Henneseydodge-ramtrx</a> от Mr_Reaper, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Геометрия оптимизирована, материалы и освещение изменены.</p><a href="https://www.ramtrucks.com/content/dam/fca-brands/na/ramtrucks/en_us/towing/towing-capacity-guide/brochure/24MY_Ram_1500_Customer_PayTow_2.7.pdf">Характеристики RAM 2024 (PDF)</a></dialog>
+</body></html>
