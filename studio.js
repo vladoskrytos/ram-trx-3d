@@ -105,25 +105,34 @@ export async function start(reduce){
  }`})
  quadScene.add(new T.Mesh(new T.PlaneGeometry(2,2),floor))
  let yaw=0,pitch=0,zoom=1,progress=0,frame=0,enabled=true
+ let displayedYaw=0,displayedPitch=0,lastRotationFrame
  const views=[[-.60,.076,11.85,.554,.499],[.075,.13,9.65,.616,.49],[1.46,.095,12.3,.575,.56],[2.94,.165,10.65,.603,.497]]
- function render(){
+ function render(now){
   frame=0
+  const dt=lastRotationFrame===undefined?1/60:Math.min(.05,(now-lastRotationFrame)/1000)
+  displayedYaw=reduce?yaw:T.MathUtils.damp(displayedYaw,yaw,30,dt)
+  displayedPitch=reduce?pitch:T.MathUtils.damp(displayedPitch,pitch,30,dt)
+  const rotating=Math.abs(yaw-displayedYaw)>.001||Math.abs(pitch-displayedPitch)>.001
+  lastRotationFrame=rotating?now:undefined
+  if(rotating)draw()
+  else{displayedYaw=yaw;displayedPitch=pitch}
   const wide=cam.aspect>1.1,full=document.documentElement.classList.contains('expanded')
   let k=Math.min(2,Math.floor(progress)),u=progress-k
   const [angle,tilt,d,x,y]=views[k].map((n,i)=>T.MathUtils.lerp(n,views[k+1][i],u))
-  const elevation=clamp(tilt+pitch,.015,1.12)
+  const elevation=clamp(tilt+displayedPitch,.015,1.12)
   let dist=Math.max(full?10.3:d,(wide?(full?15.3:17):15.6)/cam.aspect)/zoom
-  if(!wide)dist*=.957-.315*Math.abs(Math.cos(angle+yaw))**4
-  if(wide&&!full)dist=Math.max(dist,(9.6+2.25*Math.abs(Math.sin(angle+yaw)))/zoom)
-  const manual=clamp(Math.abs(yaw)*1.75+Math.abs(pitch)*2,0,1)
+  const rotation=angle+displayedYaw
+  if(!wide)dist*=.957-.315*Math.abs(Math.cos(rotation))**4
+  if(wide&&!full)dist=Math.max(dist,(9.6+2.25*Math.abs(Math.sin(rotation)))/zoom)
+  const manual=clamp(Math.abs(displayedYaw)*1.75+Math.abs(displayedPitch)*2,0,1)
   const focusX=T.MathUtils.lerp(x,.525,manual)
   cam.position.set(0,dist*Math.sin(elevation),dist*Math.cos(elevation));cam.lookAt(0,0,0)
   cam.updateProjectionMatrix()
   cam.projectionMatrix.elements[8]=2*(.5-(full?.5:wide?focusX:.5))
   cam.projectionMatrix.elements[9]=2*((full?.49:wide?y:.545)-.5)
   cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
-  rig.rotation.y=Math.PI+angle+yaw
-  for(const {sp,x,opacity} of flares){const visibility=clamp((Math.cos(angle+yaw)+Math.sign(x)*Math.sin(angle+yaw)*.93-.3)*2.3,0,1);sp.material.opacity=opacity*visibility}
+  rig.rotation.y=Math.PI+rotation
+  for(const {sp,x,opacity} of flares){const visibility=clamp((Math.cos(rotation)+Math.sign(x)*Math.sin(rotation)*.93-.3)*2.3,0,1);sp.material.opacity=opacity*visibility}
   shade.visible=false;truck.scale.y=-1;truck.position.y=-2.18
   renderer.setRenderTarget(mirror);renderer.clear();renderer.render(scene,cam)
   shade.visible=true;truck.scale.y=1;truck.position.y=0
